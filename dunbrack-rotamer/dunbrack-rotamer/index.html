@@ -1,0 +1,68 @@
+<html>
+<!-- prepared by by Maxim Shapovalov on 04/07/2011 -->
+<center><h2><font color="#33FF55">Welcome to 2010 Backbone-dependent Rotamer Library Download Page</font></h2></center>
+
+<body link="#FFFF00" bgcolor="#000000" text="#FFFFCC" vlink="#FF0000">
+
+<div style="TEXT-ALIGN: justify">
+
+<h3>Please cite this paper when publishing results based on our library:</h3>
+
+<P>
+<a href="http://www.cell.com/structure/abstract/S0969-2126%2811%2900144-4" target="_blank">Shapovalov, M.S., and Dunbrack, R.L., Jr. (2011). A smoothed backbone-dependent rotamer library for proteins derived from adaptive kernel density estimates and regressions. <i>Structure</i>, 19, 844-858.</a><br>
+There are download links for the main and supplemental PDFs at the bottom of this page.<br>
+</P>
+
+<hr width="75%" align=center color=#86770d size=1>
+<p>
+<font style="color:#a9f2df;"><b><u><blink>News:</blink></u></b></font> An original dataset that was prepared to compile the 2010 Rotamer Library itself. <a href="bbdep2010_Distribute.php?RequestedRoot=DatasetForBBDepRL2010">To download the dataset click here.</a> This is <u>not</u> a rotamer library, the rotamer libraries are provided below.
+</p>
+<hr width="75%" align=center color=#86770d size=1>
+
+<p>A set of different 2010 backbone-dependent rotamer libraries is available. Choose the default option if you have no specific preference. The default option is the 2010 rotamer library with a 5%-stepdown smoothness. In addition we provide smoother but less detailed libraries with 10%-stepdown, 20%-stepdown and 25%-stepdown. We also provide less smooth libraries and with more details than in the default, 5%-stepdown option: 2%-stepdown and 0%-stepdown. Our benchmarking with different structural biology applications showed that the default, 5%-stepdown library provides the best modeling and structure prediction rates in most tests. For further details please refer to Shapovalov and Dunbrack, Structure, 2011 (in press).</p>
+
+<ul>
+<li><p><u><i><b><font color="#AAFFBB">Simple Mode:</font></b></i></u> all residue types are represented as discrete rotamers as it was done in 1997 and 2002 libraries.<br>The 8 non-rotameric residue types (ASN, ASP, GLN, GLU, HIS, TRP, PHE and TYR) have their last torsion angle, chi(n) are not well described in terms of rotamers (chi2 for ASN, ASP, TRP, PHE and HIS and chi3 for GLN and GLU). They rather have broader and asymmetric chi(n) distributions. The chi(n) space was broken up into 30 deg bins (12 bins for ASN, GLN, HIS and TRP and 6 bins for ASP, GLU, PHE and TYR). Here the 8 non-rotameric residue types are modeled with rotamers <u>only</u>. The chi(n) rotamer defintions for these 8 non-rotameric residue types are <u>not</u> fixed, i.e. backbone-dependent, meaning their bin positions move as a function of phi and psi. If one is interested in a model where the chi(n) rotamer definitions are fixed for the non-rotameric residues, please see the next option, <i>Extended Mode</i>.</p>
+<ul>
+<li><p>All 22 residue types with their rotamer probabilities, chi means and standard deviations are stored in a single file. The chi(n) rotamer definitions for the 8 non-rotameric residue types are backbone-dependent.<br>22 residue types = 18 standard amino acids + <i>trans</i> PRO + <i>cis</i> PRO + non-disulfide-bonded CYS and disulfide-bonded CYS.<br>
+<a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt1-5"><b><font color="#FFCC99">Default, 5%</font></b>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt1-0"><font color="#FFCC99">0%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt1-2"><font color="#FFCC99">2%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt1-10"><font color="#FFCC99">10%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt1-20"><font color="#FFCC99">20%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt1-25"><font color="#FFCC99">25%</font>-stepdown</a></p>
+<li><p>All 18 standard amino acids are stored in a single file. The chi(n) rotamer definitions for the 8 non-rotameric residue types are backbone-dependent.<br>
+<a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt2-5"><b><font color="#FFCC99">Default, 5%</font></b>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt2-0"><font color="#FFCC99">0%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt2-2"><font color="#FFCC99">2%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt2-10"><font color="#FFCC99">10%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt2-20"><font color="#FFCC99">20%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=SimpleOpt2-25"><font color="#FFCC99">25%</font>-stepdown</a></p>
+</ul>
+<li><p><u><i><b><font color="#AAFFBB">Extended Mode:</font></b></i></u> the rotameric residue types are modeled with rotamers only while the non-rotameric residue types are described in terms of chi(n) discrete rotamers (as in the case of <i>Simple Mode</i> for backward compatibility) and chi(n) densities. The chi(n) rotamer definitions for the non-rotameric residues are fixed, i.e. backbone-independent, meaning their bin positions are the same across all phi and psi values.</p>
+<ul>
+<li><p>Each of 22 residue types is stored in its own separate file(s). For each of 8 non-rotameric residue types three files are provided: 1) file with backbone-dependent chi(n) densities, 2) file with backbone-dependent chi(n) rotamer probabilities (for backward compatibility) and 3) file with backbone-independent chi(n) rotamer definitions. Each of the 14 remaining rotameric residue types has its own separate, single file with backbone-dependent probabilities.<br>
+<a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt1-5"><b><font color="#FFCC99">Default, 5%</font></b>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt1-0"><font color="#FFCC99">0%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt1-2"><font color="#FFCC99">2%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt1-10"><font color="#FFCC99">10%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt1-20"><font color="#FFCC99">20%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt1-25"><font color="#FFCC99">25%</font>-stepdown</a></p>
+<li><p>All 22 residue types are treated as rotamers only and are stored in a single file. The difference from a similar option in <i>Simple Mode</i> is that the chi(n) rotamers of the 8 non-rotameric residue types have backbone-independent definitions. The 8 smaller files with the backbone-independent definitions are also included.<br>
+<a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt2-5"><b><font color="#FFCC99">Default, 5%</font></b>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt2-0"><font color="#FFCC99">0%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt2-2"><font color="#FFCC99">2%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt2-10"><font color="#FFCC99">10%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt2-20"><font color="#FFCC99">20%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt2-25"><font color="#FFCC99">25%</font>-stepdown</a></p>
+<li><p>All 18 standard amino acids are treated as rotamers only and are stored in a single file. The chi(n) rotamer definitions for the 8 non-rotameric residue types are backbone-independent and also included as 8 smaller files.<br>
+<a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt3-5"><b><font color="#FFCC99">Default, 5%</font></b>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt3-0"><font color="#FFCC99">0%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt3-2"><font color="#FFCC99">2%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt3-10"><font color="#FFCC99">10%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt3-20"><font color="#FFCC99">20%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=ExtendedOpt3-25"><font color="#FFCC99">25%</font>-stepdown</a></p>
+</ul>
+<li><p><u><i><b><font color="#AAFFBB">Download everything available</font></b></i></u> in both <i>Simple Mode</i> and <i>Extended Mode</i>.<br>
+<a href="bbdep2010_Distribute.php?RequestedRoot=Everything-5"><b><font color="#FFCC99">Default, 5%</font></b>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=Everything-0"><font color="#FFCC99">0%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=Everything-2"><font color="#FFCC99">2%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=Everything-10"><font color="#FFCC99">10%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=Everything-20"><font color="#FFCC99">20%</font>-stepdown</a> ; <a href="bbdep2010_Distribute.php?RequestedRoot=Everything-25"><font color="#FFCC99">25%</font>-stepdown</a></p>
+</ul>
+
+<br>
+<hr width="75%" align=center color=#86770d size=1>
+
+<P>
+You can also download a PDF reprint of the paper describing the 2010 backbone-dependent rotamer library. Please cite this paper when publishing results based on our library: "Shapovalov, M.S., and Dunbrack, R.L., Jr. (2011). A smoothed backbone-dependent rotamer library for proteins derived from adaptive kernel density estimates and regressions. <i>Structure</i>, 19, 844-858."<br>
+<ul>
+<li><a href="bbdep2010_Distribute.php?RequestedRoot=PdfMain">Main PDF</a>
+<li><a href="bbdep2010_Distribute.php?RequestedRoot=PdfSupplemental">Supplemental PDF with Complete Methods, Three Tables and Three Figures</a>
+</ul>
+</P>
+
+<hr width="75%" align=center color=#86770d size=1>
+
+<H3>
+2010 BBDep Rotamer Library Developers: Maxim Shapovalov and Roland Dunbrack<br>
+<br>
+</H3>
+
+</div>
+
+</body>
+
+</html>
+
