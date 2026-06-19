@@ -5,7 +5,7 @@ SingleBeadSAXS contains scripts for building single-bead SAXS form-factor approx
 ## Repository layout
 
 ```text
-.
+
 ├── formfactor.py                 # SAXS form-factor parameters, residue form-factor math, polynomial fits
 ├── rotamer_library.py            # Dunbrack rotamer loading and PyRosetta coordinate generation
 ├── mapping_aas.py                # PyRosetta/PDB atom names to SAXS groups and Martini beads
@@ -13,7 +13,6 @@ SingleBeadSAXS contains scripts for building single-bead SAXS form-factor approx
 ├── polyfit_martini.py            # Fits one single bead polynomial per Martini bead.
 ├── polynomial_aa_fit.py          # Script version of the single-residue exploratory fit
 ├── polynomial_aa_fit.ipynb       # Notebook version with plots and explanation
-profiles
 ├── histogram_aas/                # Rotamer-distribution histogram workflow and CSV outputs
 ├── martini3001/                  # Martini 3.0.0/3.0.1 residue atom-to-bead mapping files
 ├── dunbrack-rotamer/             # Dunbrack rotamer-library data used as input
@@ -58,8 +57,6 @@ The main fitting scripts follow this sequence:
 9. Fit sixth-degree polynomial coefficients.
 10. Write coefficients, covariance matrices, plots, or histogram summaries.
 
-The q-grid used by the fitting scripts is usually `0.0` plus 50 points between `0.75` and `2.0`. Plotting notebooks often visualize the resulting polynomial over `0.0` to `0.5`.
-
 ## Main modules
 
 ### `formfactor.py`
@@ -86,8 +83,6 @@ This module bridges the Dunbrack library and PyRosetta coordinates.
 - `load_rotamor_library` reads `*.bbdep.rotamers.lib` files into pandas data frames.
 - `names_from_pose` and `coords_from_pose` extract atom names, elements, and coordinates from a PyRosetta pose.
 - `all_atom_coordinates_from_restype` builds coordinates for all rotamers of a residue and returns coordinates, atom names, elements, and rotamer probabilities.
-
-Backbone-only residues that are not present in the Dunbrack side-chain library use the proline backbone conformations as a template and uniform probabilities.
 
 ### `mapping_aas.py`
 
