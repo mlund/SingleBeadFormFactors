@@ -5,4 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 /figures/
-water_fit.py    
+water_fit.py
+validate.py

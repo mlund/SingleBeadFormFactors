@@ -48,7 +48,7 @@ with open('poly_excl.csv', 'w', newline='') as csvfile:
                 F_avg[i] = np.sum(F * probs)
             
             poly_coeffs = poly6d_fixed(qfits, F_avg)
-            if restype3 == "ALA" or "GLY":
+            if restype3 in ("ALA", "GLY"):
                 poly_coeffs_v2 = poly6d_fixed_v2(qfits, F_avg)
                 cov_writer.writerow([restype3] + poly_coeffs_v2.cov.flatten().tolist())
                 coeffs = poly_coeffs_v2.coeffs #poly_coeffs_v2.keywords['coeffs'] #
