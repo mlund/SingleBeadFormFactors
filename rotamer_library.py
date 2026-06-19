@@ -1,6 +1,4 @@
 
-import sys
-import matplotlib.pyplot as plt
 import tqdm
 import collections
 import os

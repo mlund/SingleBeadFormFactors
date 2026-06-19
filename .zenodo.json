@@ -1,0 +1,21 @@
+{
+  "title": "SingleBeadSAXS",
+  "upload_type": "software",
+  "description": "SingleBeadSAXS contains scripts for building single-bead SAXS form-factor approximations for amino acids and Martini coarse-grained beads.",
+  "creators": [
+    {
+      "name": "Vinterbladh, Isabel"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "SAXS",
+    "form factors",
+    "coarse-grained modeling",
+    "Martini",
+    "rotamer library",
+    "PyRosetta"
+  ],
+  "notes": "Original project materials are licensed under CC-BY-4.0. Bundled third-party data and mapping files retain their upstream terms and notices, including files under dunbrack-rotamer/ and martini3001/."
+}

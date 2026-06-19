@@ -42,6 +42,12 @@ uv run --no-sync python -m ipykernel install --user --name singlebeadsaxs --disp
 
 PyRosetta is installed from the Rosetta Commons quarterly serialized release mirror configured in `pyproject.toml`. The wheel is large, so the first `uv sync` can take a while.
 
+Check the Python code with Ruff:
+
+```bash
+uv run --no-sync ruff check .
+```
+
 ## Core workflow
 
 The main fitting scripts follow this sequence:
@@ -139,6 +145,12 @@ This notebook reads the histogram CSVs, builds standard-deviation and variance t
 - `martini3001/` contains one Martini mapping file per amino acid plus modifications.
 - `histogram_aas/*.csv` are generated histogram summaries but are currently tracked.
 
+## License
+
+Original project materials are licensed under the Creative Commons Attribution 4.0 International Public License (`CC-BY-4.0`); see `LICENSE`.
+
+Bundled third-party data and mapping files retain their upstream terms and notices, including the files under `dunbrack-rotamer/` and `martini3001/`.
+
 ## Generate form factors
 
 Generate all amino-acid bead coefficients:
@@ -152,4 +164,3 @@ Generate Martini bead coefficients:
 ```bash
 uv run --no-sync python polyfit_martini.py
 ```
-

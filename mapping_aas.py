@@ -1,10 +1,14 @@
 # mapping_aas.py: This file contains the mapping of amino acids to their corresponding groups.
 # Author: Isabel Vinterbladh
+import os
+
+from rotamer_library import restypes3
+
 ### Class Group defines the types and a corresponding integer value ###
 class Group:
     class Type:
         C = 0
-        O = 1
+        O = 1  # noqa: E741 - chemical symbol
         N = 2
         S = 3
         CH = 4
@@ -40,7 +44,7 @@ class Group:
         O_ = 34
         N_guanidinium = 35
         N_guanidinium_1 = 36
-        I = 37
+        I = 37  # noqa: E741 - chemical symbol
         D = 38
         D2O = 39
         Bulk = 40
@@ -288,7 +292,7 @@ def map_pyrosetta_atom_names(atom_names, restype3):
             atom_names_mapped.append(atom_map.mapping[k])
         else: 
             # Missing ones are the oxygens (hopefully), there are removed 
-            if not "H" in k: # this is crude
+            if "H" not in k: # this is crude
                 print("Warning : missing atom : %s"%k)
                 # raise RuntimeError("We should only have hydrogen atom missing, this should be investigated")
             atom_names_mapped.append(None) # I append nothing here just to remove it later
@@ -304,9 +308,6 @@ def map_pyrosetta_martini_names(atom_names, restype3, martini_mapping):
             martini_mapped.append(martini_mapping[restype3][k])
     return martini_mapped
 
-import os
-from rotamer_library import restypes3
-
 # Read the file of Martini mapping for one residue
 def read_mapping_martini(file):
     mapping = {}
@@ -315,13 +316,13 @@ def read_mapping_martini(file):
         while(not line.startswith("[ atoms ]")):
             line = f.readline().strip()
 
-        for l in f:
-            l = l.strip()
-            if l.startswith("["):
+        for map_line in f:
+            map_line = map_line.strip()
+            if map_line.startswith("["):
                 break
-            if l.startswith(";"):
+            if map_line.startswith(";"):
                 continue
-            spl = l.split()
+            spl = map_line.split()
             if ";" in spl:
                 spl = spl[:spl.index(";")]
             if len(spl)<3:

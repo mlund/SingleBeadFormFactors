@@ -17,10 +17,28 @@ dependencies = [
 dev = [
     "ipykernel>=6.29",
     "jupyterlab>=4.3",
+    "ruff>=0.12.0",
 ]
 
 [tool.uv]
 package = false
 find-links = [
     "https://west.rosettacommons.org/pyrosetta/quarterly/release.cxx11thread.serialization/",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+extend-exclude = [
+    "dunbrack-rotamer",
+    "martini3001",
+    "*.ipynb",
+]
+
+[tool.ruff.lint]
+select = [
+    "E4",
+    "E7",
+    "E9",
+    "F",
 ]

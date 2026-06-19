@@ -2,7 +2,7 @@ import pyrosetta as pr
 import numpy as np
 from rotamer_library import load_rotamor_library, all_atom_coordinates_from_restype, restype_1to3 
 from mapping_aas import map_pyrosetta_atom_names, map_pyrosetta_martini_names, get_res_map_martini
-from formfactor import cSAXSparameters, poly6d_fixed, poly6d_fixed_forced, poly6d_fixed_weighted, poly6d_fixed_v2
+from formfactor import cSAXSparameters, poly6d_fixed_weighted, poly6d_fixed_v2
 import tqdm
 import csv
 

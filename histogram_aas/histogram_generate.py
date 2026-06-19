@@ -2,11 +2,9 @@ import pyrosetta as pr
 import numpy as np
 from rotamer_library import load_rotamor_library, all_atom_coordinates_from_restype, restype_1to3 
 from mapping_aas import map_pyrosetta_atom_names
-from formfactor import cSAXSparameters, poly6d_fixed
+from formfactor import cSAXSparameters
 import tqdm
 import csv
-from matplotlib.backends.backend_pdf import PdfPages
-import matplotlib.pyplot as plt
 
 pr.init()
 
