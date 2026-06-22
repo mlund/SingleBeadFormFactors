@@ -1,6 +1,6 @@
-# SingleBeadSAXS
+# SingleBeadFormFactors
 
-SingleBeadSAXS contains scripts for building single-bead SAXS form-factor approximations for amino acids and Martini coarse-grained beads. The main workflow samples amino-acid conformations from the Dunbrack rotamer library, computes all-atom form factors, averages over rotamer probabilities, and fits sixth-degree polynomial coefficients that can be used later in scattering calculations.
+SingleBeadFormFactors contains scripts for building single-bead SAXS form-factor approximations for amino acids and Martini coarse-grained beads. The main workflow samples amino-acid conformations from the Dunbrack rotamer library, computes all-atom form factors, averages over rotamer probabilities, and fits sixth-degree polynomial coefficients that can be used later in scattering calculations.
 
 ## Repository layout
 
@@ -16,6 +16,7 @@ SingleBeadSAXS contains scripts for building single-bead SAXS form-factor approx
 ├── histogram_aas/                # Rotamer-distribution histogram workflow and CSV outputs
 ├── martini3001/                  # Martini 3.0.0/3.0.1 residue atom-to-bead mapping files
 ├── dunbrack-rotamer/             # Dunbrack rotamer-library data used as input
+├── form-factors/                 # Directoary with form factors and covariance data
 ├── pyproject.toml                # Python dependencies and uv configuration
 └── uv.lock                       # Locked dependency versions
 ```
@@ -143,6 +144,7 @@ This notebook reads the histogram CSVs, builds standard-deviation and variance t
 
 - `dunbrack-rotamer/` contains rotamer-library input files and the Dunbrack license/description files.
 - `martini3001/` contains one Martini mapping file per amino acid plus modifications.
+- 'form-factors/' contains the form factors and covariance generated
 - `histogram_aas/*.csv` are generated histogram summaries but are currently tracked.
 
 ## License
