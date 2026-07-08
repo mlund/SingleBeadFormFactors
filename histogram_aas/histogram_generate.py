@@ -1,5 +1,9 @@
 import pyrosetta as pr
 import numpy as np
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 from rotamer_library import load_rotamor_library, all_atom_coordinates_from_restype, restype_1to3 
 from mapping_aas import map_pyrosetta_atom_names
 from formfactor import cSAXSparameters
@@ -8,7 +12,7 @@ import csv
 
 pr.init()
 
-libpath = '/home/isabel/Documents/Pepsi-SAXs_articles/dunbrack-rotamer/dunbrack-rotamer/original'
+libpath = 'dunbrack-rotamer/dunbrack-rotamer/original'
 db = load_rotamor_library(libpath)
 
 

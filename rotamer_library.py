@@ -75,6 +75,12 @@ restype_1to3 = {
 }
 restypes3 = [v for v in restype_1to3.values()]
 
+# def remove_periodic_backbone_bin_duplicates(db_res):
+#     """Treat -180 and 180 degree backbone bins as the same periodic bin."""
+#     db_res = db_res.copy()
+#     db_res[["Phi", "Psi"]] = db_res[["Phi", "Psi"]].replace(180, -180)
+#     return db_res.drop_duplicates().reset_index(drop=True)
+
 def load_rotamor_library(libpath, libname = "ExtendedOpt1-5"):
     # Loads the rotamor library
     amino_acids = [
@@ -127,6 +133,7 @@ def load_rotamor_library(libpath, libname = "ExtendedOpt1-5"):
             sep=r'\s+',
             engine='c',
         )
+        # db[amino_acid] = remove_periodic_backbone_bin_duplicates(db[amino_acid])
 
     return db
 
@@ -195,5 +202,3 @@ def all_atom_coordinates_from_restype(restype, db):
     all_coordinates = np.array(all_coordinates)
 
     return all_coordinates, names, elements, probs
-
-

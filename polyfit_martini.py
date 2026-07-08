@@ -2,7 +2,7 @@ import pyrosetta as pr
 import numpy as np
 from rotamer_library import load_rotamor_library, all_atom_coordinates_from_restype, restype_1to3 
 from mapping_aas import map_pyrosetta_atom_names, map_pyrosetta_martini_names, get_res_map_martini
-from formfactor import cSAXSparameters, poly6d_fixed_weighted, poly6d_fixed_v2
+from formfactor import cSAXSparameters, poly6d_fixed, poly6d_fixed_weighted
 import tqdm
 import csv
 
@@ -10,11 +10,11 @@ import csv
 
 pr.init()
 
-libpath = '/home/isabel/Documents/Pepsi-SAXs_articles/dunbrack-rotamer/dunbrack-rotamer/original'
+libpath = 'dunbrack-rotamer/dunbrack-rotamer/original'
 db = load_rotamor_library(libpath)
 martini_mapping_path = './martini3001/'
 
-with open('poly_martini_atev.csv', 'w', newline='') as csvfile:
+with open('poly_martini_atomic.csv', 'w', newline='') as csvfile:
     writer = csv.writer(csvfile)
     writer.writerow(['Restype', 'Bead', 'Coefficient Index', 'Value'])
 
@@ -62,14 +62,15 @@ with open('poly_martini_atev.csv', 'w', newline='') as csvfile:
                 F_avg[i] = np.sum(F * probs)
            
             #poly_coeffs = poly6d_fixed(qfits, F_avg)
-            
+            #F_avg[0] = np.ceil(F_avg[0]). #Use when fitting pure atomistic form factors to a polynomial to get exact number of electrons at q=0.0
+            print("Coefficient 0", F_avg[0])
             #poly_coeffs_v2 = poly6d_fixed_forced(qfits, F_avg, F_avg[0])
             #polynomial = Polynomial.fit(qfits, F_avg, 6)
             #coeffs = polynomial.convert().coef
             if np.any(sigma <= 0):
-                poly_coeffs_v2 = poly6d_fixed_v2(qfits, F_avg)
+                poly_coeffs_v2 = poly6d_fixed(qfits, F_avg)
                 #cov_writer.writerow([restype3] + poly_coeffs_v2.cov.flatten().tolist())
-                coeffs = poly_coeffs_v2.coeffs #poly_coeffs_v2.keywords['coeffs'] #
+                coeffs = poly_coeffs_v2.keywords['coeffs'] #
             else:
                 f, coeffs, cov, result = poly6d_fixed_weighted(qfits, F_avg, sigma, y0=F_avg[0])
             

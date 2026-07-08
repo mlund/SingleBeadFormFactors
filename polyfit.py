@@ -2,17 +2,17 @@ import pyrosetta as pr
 import numpy as np
 from rotamer_library import load_rotamor_library, all_atom_coordinates_from_restype, restype_1to3 
 from mapping_aas import map_pyrosetta_atom_names
-from formfactor import cSAXSparameters, poly6d_fixed, poly6d_fixed_v2, poly6d_fixed_weighted
+from formfactor import cSAXSparameters, poly6d_fixed, poly6d_fixed_weighted
 import tqdm
 import csv
 
 pr.init()
 
-libpath = '/home/isabel/Documents/Pepsi-SAXs_articles/dunbrack-rotamer/dunbrack-rotamer/original'
+libpath = 'dunbrack-rotamer/dunbrack-rotamer/original'
 db = load_rotamor_library(libpath)
 
 
-with open('poly_excl.csv', 'w', newline='') as csvfile:
+with open('poly_at2.csv', 'w', newline='') as csvfile:
     writer = csv.writer(csvfile)
     writer.writerow(['Restype', 'Coefficient Index', 'Value'])
     with open('poly_covariance_excl.csv', 'w', newline='') as covfile:
@@ -48,10 +48,13 @@ with open('poly_excl.csv', 'w', newline='') as csvfile:
                 F_avg[i] = np.sum(F * probs)
             
             poly_coeffs = poly6d_fixed(qfits, F_avg)
+            #F_avg[0] = np.ceil(F_avg[0]) # Use when fitting pure atomistic form factors to a polynomial to get exact number of electrons at q=0.0
+            print("Coefficient 0", F_avg[0])
+            
             if restype3 in ("ALA", "GLY"):
-                poly_coeffs_v2 = poly6d_fixed_v2(qfits, F_avg)
-                cov_writer.writerow([restype3] + poly_coeffs_v2.cov.flatten().tolist())
-                coeffs = poly_coeffs_v2.coeffs #poly_coeffs_v2.keywords['coeffs'] #
+                poly_coeffs_v2 = poly6d_fixed(qfits, F_avg)
+                #cov_writer.writerow([restype3] + poly_coeffs_v2.cov.flatten().tolist())
+                coeffs = poly_coeffs_v2.keywords['coeffs'] #poly_coeffs_v2.coeffs # #
                 for i, coeff in enumerate(coeffs):
                         writer.writerow([restype3, i, coeff])
             else:

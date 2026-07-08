@@ -82,7 +82,7 @@ class cSAXSparameters:
         
         class cSASParams:
             
-            def __init__(self, a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, c, h, r, dsv, name, rh=0):
+            def __init__(self, a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, c, h, r, dsv, name, rh=0.0):
                 self.a1 = a1
                 self.a2 = a2
                 self.a3 = a3
@@ -564,7 +564,7 @@ def poly6d_fixed(x_data, y_data):
     initial_guess = np.random.randn(7)
 
     # Constraint: a_1 = coeffs[1] = 0 (fix derivative at x=0)
-    constraints = {'type': 'eq', 'fun': lambda coeffs: coeffs[1]}  # Forces coeffs[1] = 0
+    constraints = [{'type': 'eq', 'fun': lambda coeffs: coeffs[1]},  {"type": "eq","fun": lambda coeffs: coeffs[0] - y_data[0],}]  # Forces coeffs[1] = 0
 
     # Solve using constrained optimization
     result = minimize(objective, initial_guess, constraints=constraints)
@@ -573,36 +573,6 @@ def poly6d_fixed(x_data, y_data):
     best_fit_coeffs = result.x
 
     return partial(poly_func, coeffs=best_fit_coeffs)
-
-
-
-def poly6d_fixed_forced(x_data, y_data, y0):
-    """
-    Fits a 6th-degree polynomial with:
-        a0 = y0
-        a1 = 0
-
-    Returns:
-        poly(x): callable fitted polynomial
-        coeffs: full coefficient array [a0, a1, a2, a3, a4, a5, a6]
-    """
-    def poly_func(coeffs, x):
-        return sum(c * x**i for i, c in enumerate(coeffs))
-
-    # Optimize only a2..a6
-    def objective(free_coeffs):
-        coeffs = np.array([y0, *free_coeffs])
-        return np.sum((poly_func(coeffs, x_data) - y_data) ** 2)
-
-    initial_guess = np.random.randn(6)  # a2..a6
-    result = minimize(objective, initial_guess)
-
-    coeffs = np.array([y0, *result.x])
-
-    def fitted_poly(x):
-        return poly_func(coeffs, x)
-
-    return partial(fitted_poly, coeffs=coeffs)
 
 
 class Poly6Fit:
@@ -620,7 +590,7 @@ class Poly6Fit:
         return np.sqrt(np.diag(self.cov))
 
 
-def poly6d_fixed_v2(x_data, y_data):
+def poly6d_fixed_v2(x_data, y_data, y0):
     """
     Fit a 6th-degree polynomial with constraint a1 = 0.
 
