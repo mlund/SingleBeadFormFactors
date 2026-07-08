@@ -151,7 +151,10 @@ This notebook reads the histogram CSVs, builds standard-deviation and variance t
 
 Original project materials are licensed under the Creative Commons Attribution 4.0 International Public License (`CC-BY-4.0`); see `LICENSE`.
 
-Bundled third-party data and mapping files retain their upstream terms and notices, including the files under `dunbrack-rotamer/` and `martini3001/`.
+Bundled third-party data and mapping files are not covered by the project `CC-BY-4.0` license and retain their upstream terms and notices:
+
+- `dunbrack-rotamer/dunbrack-rotamer/original/ExtendedOpt1-5/*.lib`: 2010 Backbone-Dependent Rotamer Library files by Maxim V. Shapovalov and Roland L. Dunbrack Jr. See `dunbrack-rotamer/dunbrack-rotamer/original/ExtendedOpt1-5/AcademicLicenseBBDep2010.txt` and `dunbrack-rotamer/dunbrack-rotamer/original/ExtendedOpt1-5/Description.txt`. Reference: Shapovalov, M.S. and Dunbrack, R.L. Jr. (2011). A smoothed backbone-dependent rotamer library for proteins derived from adaptive kernel density estimates and regressions. `Structure`, 19, 844-858.
+- `martini3001/*.charmm36.map` and `martini3001/modifications.mapping`: Martini 3.0.0/3.0.1 residue atom-to-bead mapping files. The `.charmm36.map` files include copyright notices for the University of Groningen and Apache License 2.0 headers.
 
 ## Generate form factors
 
