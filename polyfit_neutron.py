@@ -137,7 +137,7 @@ def water_bead():
     return (
         "# Solvent water: fully exchanged with the bulk, so u = x_D.\n"
         "H2O:\n  {\n    radius: 1.92757,\n"
-        f"    formfactor:\n      !Exchange {{ by: Solvent, h: !Constant {{ value: {fmt_float(h)} }}, m: !Constant {{ value: {fmt_float(m)} }}, d: !Constant {{ value: {fmt_float(d)} }} }},\n"
+        f"    formfactor:\n      !Exchange {{ by: Solvent, h: !Constant {fmt_float(h)}, m: !Constant {fmt_float(m)}, d: !Constant {fmt_float(d)} }},\n"
         "  }"
     )
 

@@ -180,7 +180,7 @@ def total_volume(groups):
     return sum(_SAXS.fj[g].dsv for g in groups)
 
 
-# Molecular volume of water (Å³), the same as pripps' WATER_VOLUME.
+# Molecular volume of water (Å³), the same as pripps' WATER_MOLECULAR_VOLUME.
 WATER_VOLUME = 29.9
 
 
