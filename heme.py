@@ -27,7 +27,7 @@ GROUP = {
     "CBB": "CH2",
     "CBC": "CH2",  # vinyl =CH2; no sp2 CH2 group exists
 }
-# Propionate atoms per ring (A, D).
+# Rings A and D each carry a propionate; names follow the CCD.
 PROPIONATE = {r: {f"CA{r}": "CH2", f"CB{r}": "CH2", f"CG{r}": "C", f"O1{r}": "O_", f"O2{r}": "O"} for r in "AD"}
 
 _SAXS = cSAXSparameters()

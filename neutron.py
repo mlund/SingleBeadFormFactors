@@ -28,7 +28,7 @@ B_COH = {
     "FE": 9.45,
 }
 
-# Heavy atom of each united-atom group used by the noRes mapping.
+# Heavy atom whose scattering length sets each group's.
 HEAVY_ATOM = {
     "C": "C",
     "CH": "C",
@@ -129,19 +129,20 @@ def bead_amplitude(q, weights, coords, sign):
     return out
 
 
-def exchange_amplitude(f_h, f_m, f_d, u, total):
+def exchange_amplitude(f_h, f_m, f_d, u):
     """Bead amplitude at labile deuteration u, from the beads at u = 0, ½ and 1.
 
-    F² of a bead is close to quadratic in u, while F itself is not (up to 9 %
-    off for LYS when interpolated linearly), so F² is Lagrange-interpolated
-    through the three points and signed by the total scattering length Σb(u).
-    This is the model pripps evaluates.
+    F² of a bead is close to quadratic in u, F is not (linear interpolation of F
+    is up to 9 % off for LYS), so F² is Lagrange-interpolated through the three
+    points. The sign at each q is that of the linear mix (1−u)·f_h + u·f_d: it is
+    Σb(u) at q = 0 and keeps F continuous in u where the mix crosses zero (F² ≈ 0
+    there). pripps evaluates this model.
     """
     l_h = 2 * (u - 0.5) * (u - 1)
     l_m = -4 * u * (u - 1)
     l_d = 2 * u * (u - 0.5)
     squared = l_h * np.square(f_h) + l_m * np.square(f_m) + l_d * np.square(f_d)
-    return np.sign(total) * np.sqrt(np.maximum(squared, 0.0))
+    return np.sign((1 - u) * f_h + u * f_d) * np.sqrt(np.maximum(squared, 0.0))
 
 
 def residue_groups(restype3):
@@ -161,7 +162,7 @@ def residue_groups(restype3):
     return backbone + side
 
 
-# Alternative PDB names in `pdb_map` that duplicate another key (ILE.CD1, MET.SD).
+# Aliases in `pdb_map` (ILE.CD, MET.S) that duplicate another key; skipped so they count once.
 _ALT_NAMES = frozenset({"ILE.CD", "MET.S"})
 
 

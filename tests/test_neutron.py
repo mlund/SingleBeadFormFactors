@@ -144,17 +144,23 @@ def test_bead_amplitude_broadcasts_weight_sets():
 
 def test_exchange_amplitude_reproduces_its_three_points():
     f_h, f_m, f_d = np.array([-2.0, 3.0]), np.array([4.0, 5.0]), np.array([9.0, 7.0])
-    total = lambda u: -2.0 + 11.0 * u  # noqa: E731
-    np.testing.assert_allclose(nt.exchange_amplitude(f_h, f_m, f_d, 0.0, total(0.0)), [-2.0, -3.0])
-    np.testing.assert_allclose(nt.exchange_amplitude(f_h, f_m, f_d, 0.5, total(0.5)), f_m)
-    np.testing.assert_allclose(nt.exchange_amplitude(f_h, f_m, f_d, 1.0, total(1.0)), f_d)
+    np.testing.assert_allclose(nt.exchange_amplitude(f_h, f_m, f_d, 0.0), f_h)
+    np.testing.assert_allclose(nt.exchange_amplitude(f_h, f_m, f_d, 0.5), f_m)
+    np.testing.assert_allclose(nt.exchange_amplitude(f_h, f_m, f_d, 1.0), f_d)
+
+
+def test_exchange_amplitude_is_continuous_where_the_mix_changes_sign():
+    """The linear mix of f_h = −2.5 and f_d = 0.5 vanishes at u = 5/6."""
+    f_h, f_m, f_d = -2.5, -1.0, 0.5
+    below, above = (nt.exchange_amplitude(f_h, f_m, f_d, 5 / 6 + du) for du in (-1e-6, 1e-6))
+    assert abs(below - above) < 1e-2
 
 
 def test_exchange_amplitude_is_exact_for_a_point_scatterer():
     """A single site's |b(u)|² is quadratic in u, so the model is exact for it."""
     b = lambda u: nt.group_length("NH3IV", u)  # noqa: E731
     for u in np.linspace(0.0, 1.0, 11):
-        assert nt.exchange_amplitude(b(0.0), b(0.5), b(1.0), u, b(u)) == pytest.approx(b(u))
+        assert nt.exchange_amplitude(b(0.0), b(0.5), b(1.0), u) == pytest.approx(b(u))
 
 
 def test_poly6_fit_fixes_constant_and_slope():
@@ -254,7 +260,7 @@ def test_excluded_matches_xray_table_per_unit_density(beads):
         rows = list(csv.DictReader(f))
     q = np.linspace(0.0, 0.75, 16)
     for restype3 in restypes3:
-        # The X-ray table was fitted on q ∈ {0} ∪ [0.75, 2], off by up to ~3 % (LYS) here.
+        # X-ray table is fitted on q ∈ {0} ∪ [0.75, 2], so it is off by up to ~3 % (LYS) here.
         if restype3 == "PRO":  # X-ray table counts an H on the Pro N
             continue
         xray = [float(r["Value"]) for r in rows if r["Restype"] == restype3]

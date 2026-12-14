@@ -30,7 +30,7 @@ XRAY_SOLVENT_DENSITY = cSAXSparameters.MEAN_ELECTRON_DENSITY
 QRANGE = (0.0, 0.75)
 QFIT = np.linspace(*QRANGE, 51)
 # Stored deuterations, then those used only to check the interpolation; 0.378 is
-# φ·x_D near the protein match point (0.9 · 0.42).
+# φ·x_D at the literature protein match point, 0.9 · 0.42 (Jacrot 1976).
 U_STORED = (0.0, 0.5, 1.0)
 U_CHECK = (0.25, 0.378, 0.75)
 
@@ -49,7 +49,7 @@ def residue_conformations(restype, db):
 
 
 def neutron_curves(groups, coords, probs, q):
-    """Rotamer-averaged amplitudes at U_STORED + U_CHECK, then the excluded one; with spreads."""
+    """Rotamer-averaged amplitudes at U_STORED + U_CHECK, then the excluded one, each with its rotamer std."""
     us = U_STORED + U_CHECK
     weights = [np.array([nt.group_amplitude(q, g, u) for g in groups]).T for u in us]
     weights.append(np.array([nt.excluded_amplitude(q, g) for g in groups]).T)
@@ -81,7 +81,7 @@ def poly(coeff, q):
 
 
 def fmt_float(x):
-    """Shortest round-trip-safe float text that still reads as a float."""
+    """Float text with 15 significant digits, with `.0` added so YAML reads it as a float."""
     text = f"{float(x):.15g}"
     return text if any(c in text for c in ".en") else text + ".0"
 
@@ -110,13 +110,13 @@ def sphere_radius(groups):
 
 def neutron_bead(name, groups, coords, probs, radius, report):
     avg, std = neutron_curves(groups, coords, probs, QFIT)
-    totals = [nt.total_length(groups, u) for u in U_STORED + U_CHECK]
+    totals = [nt.total_length(groups, u) for u in U_STORED]
     h, m, d = (fit(QFIT, avg[i], std[i], totals[i]) for i in range(3))
     excl = fit(QFIT, avg[-1], std[-1], nt.total_volume(groups))
-    scale = max(abs(t) for t in totals[:3])
+    scale = max(abs(t) for t in totals)
     stored = [poly(c, QFIT) for c in (h, m, d)]
     interp_error = max(
-        np.max(np.abs(nt.exchange_amplitude(*stored, u, totals[3 + i]) - avg[3 + i])) for i, u in enumerate(U_CHECK)
+        np.max(np.abs(nt.exchange_amplitude(*stored, u) - avg[3 + i])) for i, u in enumerate(U_CHECK)
     )
     fit_error = max(np.max(np.abs(stored[i] - avg[i])) for i in range(3))
     report.append(
@@ -178,7 +178,7 @@ def main():
     xray, combined = [], []
     seen = set()
     for name, groups, coords in heme.beads():
-        if name in seen:  # both propionates are the same bead
+        if name in seen:  # heme.beads() lists HEP twice; emit each name once
             continue
         seen.add(name)
         coords, probs = coords[None], np.ones(1)
