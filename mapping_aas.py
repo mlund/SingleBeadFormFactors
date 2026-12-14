@@ -209,6 +209,7 @@ def mapping_amino(params):
         "PHE.CE1": "CaromH",
         "PHE.CE2": "CaromH",
         "PHE.CZ": "CaromH",
+        "PRO.N": "N",  # imino N carries no H
         "PRO.CB": "CH2",
         "PRO.CG": "CH2",
         "PRO.CD": "CH2",

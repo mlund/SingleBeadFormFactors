@@ -169,3 +169,17 @@ Generate Martini bead coefficients:
 ```bash
 uv run --no-sync python polyfit_martini.py
 ```
+
+Generate neutron (SANS) bead coefficients for pripps, plus X-ray heme beads:
+
+```bash
+uv run python polyfit_neutron.py
+uv run pytest
+```
+
+This writes `form-factors/poly_amino_acid_neutron.yaml`, `heme_xray*.yaml` and `neutron_interp_error.csv`.
+Neutron beads use coherent scattering lengths (Sears 1992, https://doi.org/10.1080/10448639208218770) in place of X-ray form factors (`neutron.py`).
+Beads with exchangeable H are stored at labile deuteration u = 0, ½ and 1, and pripps interpolates F² quadratically in u.
+Excluded solvent is stored per unit solvent density.
+The heme core (HEM) and propionate (HEP) come from the ideal coordinates of the wwPDB CCD entry HEM (`cofactors/HEM.cif`, `heme.py`).
+These beads are fitted on q ∈ [0, 0.75] Å⁻¹, the range pripps evaluates.
